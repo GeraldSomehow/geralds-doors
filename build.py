@@ -12,6 +12,8 @@ D.mkdir()
 shutil.copy2(R/"styles.css",D/"styles.css")
 (D/"assets").mkdir()
 shutil.copy2(R/"assets/doors-header.webp",D/"assets/doors-header.webp")
+shutil.copy2(R/"assets/doors-theme.mp3",D/"assets/doors-theme.mp3")
+lyrics=html.escape((R/"assets/doors-theme-lyrics.txt").read_text())
 cards=[]
 for ch in data["chapters"]:
  slug=ch["slug"];pages=ch["pages"];title=ch["title"];cover=ch["cover"]
@@ -33,6 +35,6 @@ for ch in data["chapters"]:
   body=f'<main class="reader"><p><a href="/">← All chapters</a> · {e(title)} · {e(label)}</p><img src="/{e(img)}" alt="{e(alt)}"><div class="paging">{prev_control}<a href="{nxt}">{next_label}</a></div></main>'
   target=D/"chapters"/slug/str(position);target.mkdir(parents=True,exist_ok=True);(target/"index.html").write_text(shell(title,body))
 gallery="".join(cards) or '<p class="empty">Chapter previews will appear here when the first installment is ready.</p>'
-body=f'<main><section class="hero"><img src="/assets/doors-header.webp" alt="Gerald’s Doors illustrated header"><div class="intro"><p class="eyebrow">A Gerald miniseries</p><h1>Gerald’s Doors</h1><p>Every door leads somewhere. Gerald has a habit of finding the wrong one.</p></div></section><section class="collection archive-collection"><p class="eyebrow">Choose a door</p><h2>Chapters</h2><p>Select a title page to begin reading.</p><div class="saga-grid graphic-novel-grid">{gallery}</div></section></main>'
+body=f'<main><section class="hero"><img src="/assets/doors-header.webp" alt="Gerald’s Doors illustrated header"><div class="intro"><p class="eyebrow">A Gerald miniseries</p><h1>Gerald’s Doors</h1><p>Every door leads somewhere. Gerald has a habit of finding the wrong one.</p></div></section><section class="series-theme" aria-labelledby="series-theme-title"><div class="theme-label"><p class="theme-eyebrow">Official series theme</p><h2 id="series-theme-title">Gerald’s Doors</h2></div><audio controls preload="none" aria-label="Gerald’s Doors official series theme" src="/assets/doors-theme.mp3"></audio><details class="theme-lyrics"><summary>View lyrics</summary><pre>{lyrics}</pre></details></section><section class="collection archive-collection"><p class="eyebrow">Choose a door</p><h2>Chapters</h2><p>Select a title page to begin reading.</p><div class="saga-grid graphic-novel-grid">{gallery}</div></section></main>'
 (D/"index.html").write_text(shell("Home",body))
 print("Built",len(data["chapters"]),"chapters")
