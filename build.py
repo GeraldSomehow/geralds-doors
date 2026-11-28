@@ -14,6 +14,8 @@ shutil.copy2(R/"styles.css",D/"styles.css")
 shutil.copy2(R/"assets/doors-header.webp",D/"assets/doors-header.webp")
 shutil.copy2(R/"assets/doors-theme.mp3",D/"assets/doors-theme.mp3")
 lyrics=html.escape((R/"assets/doors-theme-lyrics.txt").read_text())
+shutil.copy2(R/"assets/episode-one-prototype.mp3",D/"assets/episode-one-prototype.mp3")
+shutil.copy2(R/"assets/episode-one-reader.js",D/"assets/episode-one-reader.js")
 cards=[]
 for ch in data["chapters"]:
  slug=ch["slug"];pages=ch["pages"];title=ch["title"];cover=ch["cover"]
@@ -33,6 +35,10 @@ for ch in data["chapters"]:
   prev_control='<span aria-hidden="true"></span>' if is_cover else f'<a href="{prev}">← Previous</a>'
   alt=f"{title}, cover" if is_cover else f"{title}, page {position-1}"
   body=f'<main class="reader"><p><a href="/">← All chapters</a> · {e(title)} · {e(label)}</p><img src="/{e(img)}" alt="{e(alt)}"><div class="paging">{prev_control}<a href="{nxt}">{next_label}</a></div></main>'
+  if slug=="episode-one":
+   player='<section class="series-theme episode-theme" aria-labelledby="episode-theme-title"><div class="theme-label"><p class="theme-eyebrow">Episode soundtrack · Prototype</p><h2 id="episode-theme-title">Chapter One: The Origin</h2></div><audio controls preload="none" aria-label="Episode One prototype soundtrack" src="/assets/episode-one-prototype.mp3"></audio></section>'
+   body=body.replace('<main class="reader">','<main class="reader" data-continuous-reader="episode-one">',1).replace('</p><img','</p>'+player+'<img',1)
+   body=body.replace('</main>','</main><script src="/assets/episode-one-reader.js" defer></script>',1)
   target=D/"chapters"/slug/str(position);target.mkdir(parents=True,exist_ok=True);(target/"index.html").write_text(shell(title,body))
 gallery="".join(cards) or '<p class="empty">Chapter previews will appear here when the first installment is ready.</p>'
 body=f'<main><section class="hero"><img src="/assets/doors-header.webp" alt="Gerald’s Doors illustrated header"><div class="intro"><p class="eyebrow">A Gerald miniseries</p><h1>Gerald’s Doors</h1><p>Every door leads somewhere. Gerald has a habit of finding the wrong one.</p></div></section><section class="series-theme" aria-labelledby="series-theme-title"><div class="theme-label"><p class="theme-eyebrow">Official series theme</p><h2 id="series-theme-title">Gerald’s Doors</h2></div><audio controls preload="none" aria-label="Gerald’s Doors official series theme" src="/assets/doors-theme.mp3"></audio><details class="theme-lyrics"><summary>View lyrics</summary><pre>{lyrics}</pre></details></section><section class="collection archive-collection"><p class="eyebrow">Choose a door</p><h2>Chapters</h2><p>Select a title page to begin reading.</p><div class="saga-grid graphic-novel-grid">{gallery}</div></section></main>'
