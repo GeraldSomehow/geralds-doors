@@ -41,6 +41,20 @@
         "chapters/the-impossible-address/page-05.webp",
         "chapters/the-impossible-address/page-06.webp"
       ]
+    },
+    {
+      "slug": "into-the-darkness",
+      "title": "Into the Darkness",
+      "cover": "chapters/into-the-darkness/cover.webp",
+      "pages": [
+        "chapters/into-the-darkness/cover.webp",
+        "chapters/into-the-darkness/page-01.webp",
+        "chapters/into-the-darkness/page-02.webp",
+        "chapters/into-the-darkness/page-03.webp",
+        "chapters/into-the-darkness/page-04.webp",
+        "chapters/into-the-darkness/page-05.webp",
+        "chapters/into-the-darkness/page-06.webp"
+      ]
     }
   ]
 }
