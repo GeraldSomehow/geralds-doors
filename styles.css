@@ -94,3 +94,18 @@ header nav a[aria-current="page"],header nav a[aria-current="location"]{color:#f
 header nav a:hover,header nav a:focus-visible{color:#c7ff37}
 header nav a:focus-visible{outline:2px solid #c7ff37;outline-offset:3px;border-radius:3px}
 header nav a[aria-current="page"]::after,header nav a[aria-current="location"]::after{content:"";position:absolute;left:0;right:0;bottom:.15rem;height:2px;background:#c7ff37;pointer-events:none}
+
+/* Gerald's Universe shared footer standard. */
+.site-footer{width:min(calc(100% - 2.5rem),var(--gerald-max-width));margin:clamp(4rem,8vw,7rem) auto 0;padding:2rem 0 3rem;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1.5rem;border-top:1px solid #302b3d;color:#d3cddc;font-size:.75rem}
+.site-footer .footer-identity{grid-column:1;justify-self:start}
+.site-footer .footer-brand{white-space:nowrap}
+.site-footer .footer-brand strong{color:#fff}
+.site-footer .footer-lime{color:#C7FF37}
+.site-footer .footer-contact{grid-column:2;justify-self:center;text-align:center;white-space:nowrap;color:#C7FF37;font-size:.85rem;font-weight:850;text-decoration:underline;text-underline-offset:.3em}
+.site-footer .studio-credit{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:1rem;min-width:0;font-size:1rem;font-weight:800;color:#d3cddc;text-decoration:none}
+.site-footer .studio-credit img{display:block;flex:none;width:80px;height:80px;object-fit:contain;border-radius:.65rem}
+.site-footer .studio-credit span{min-width:0}
+.site-footer .studio-credit:hover,.site-footer .studio-credit:focus-visible{color:#C7FF37}
+.site-footer a:focus-visible{outline:2px solid #C7FF37;outline-offset:4px;border-radius:3px}
+@media(max-width:720px){.site-footer{grid-template-columns:1fr;justify-items:center;text-align:center;gap:1.35rem}.site-footer .footer-identity,.site-footer .footer-contact,.site-footer .studio-credit{grid-column:1;justify-self:center}.site-footer .studio-credit{justify-content:center}.site-footer .studio-credit span{max-width:18rem}}
+@media(max-width:700px){.site-footer{width:calc(100% - 1.5rem)}}
