@@ -87,3 +87,10 @@ main{width:min(calc(100% - 2.5rem),var(--gerald-max-width));padding:20px 0}
 .theme-lyrics summary{cursor:pointer;width:fit-content;padding:.35rem 0}
 .theme-lyrics pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.65;color:#f6f2fa;max-height:24rem;overflow:auto;padding:.75rem;margin:.5rem 0 0}
 @media(max-width:700px){.series-theme{grid-template-columns:minmax(0,1fr);border-radius:12px}}
+
+/* Gerald's Universe primary navigation standard. */
+header nav a{position:relative;color:#d3cddc;text-decoration:none;padding-block:.45rem .6rem}
+header nav a[aria-current="page"],header nav a[aria-current="location"]{color:#fff}
+header nav a:hover,header nav a:focus-visible{color:#c7ff37}
+header nav a:focus-visible{outline:2px solid #c7ff37;outline-offset:3px;border-radius:3px}
+header nav a[aria-current="page"]::after,header nav a[aria-current="location"]::after{content:"";position:absolute;left:0;right:0;bottom:.15rem;height:2px;background:#c7ff37;pointer-events:none}
