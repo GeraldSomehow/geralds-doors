@@ -55,6 +55,20 @@
         "chapters/into-the-darkness/page-05.webp",
         "chapters/into-the-darkness/page-06.webp"
       ]
+    },
+    {
+      "slug": "the-last-frontier",
+      "title": "The Last Frontier",
+      "cover": "chapters/the-last-frontier/cover.webp",
+      "pages": [
+        "chapters/the-last-frontier/cover.webp",
+        "chapters/the-last-frontier/page-01.webp",
+        "chapters/the-last-frontier/page-02.webp",
+        "chapters/the-last-frontier/page-03.webp",
+        "chapters/the-last-frontier/page-04.webp",
+        "chapters/the-last-frontier/page-05.webp",
+        "chapters/the-last-frontier/page-06.webp"
+      ]
     }
   ]
 }
