@@ -21,6 +21,9 @@ episode_lyrics=html.escape((R/"assets/episode-one-lyrics.txt").read_text(encodin
 shutil.copy2(R/"assets/into-the-darkness.mp3",D/"assets/into-the-darkness.mp3")
 shutil.copy2(R/"assets/into-the-darkness-reader.js",D/"assets/into-the-darkness-reader.js")
 darkness_lyrics=html.escape((R/"assets/into-the-darkness-lyrics.txt").read_text(encoding="utf-8"))
+shutil.copy2(R/"assets/black-cherry-incident.mp3",D/"assets/black-cherry-incident.mp3")
+shutil.copy2(R/"assets/black-cherry-incident-reader.js",D/"assets/black-cherry-incident-reader.js")
+cherry_lyrics=html.escape((R/"assets/black-cherry-incident-lyrics.txt").read_text(encoding="utf-8"))
 shutil.copy2(R/"assets/the-impossible-address.mp3",D/"assets/the-impossible-address.mp3")
 shutil.copy2(R/"assets/the-impossible-address-reader.js",D/"assets/the-impossible-address-reader.js")
 impossible_lyrics=html.escape((R/"assets/the-impossible-address-lyrics.txt").read_text(encoding="utf-8"))
@@ -54,6 +57,10 @@ for ch in data["chapters"]:
    player='<section class="series-theme episode-theme" aria-labelledby="episode-theme-title"><div class="theme-label"><p class="theme-eyebrow">Episode soundtrack</p><h2 id="episode-theme-title">Into the Darkness</h2></div><audio controls preload="none" aria-label="Into the Darkness soundtrack" src="/assets/into-the-darkness.mp3"></audio><details class="theme-lyrics"><summary>View lyrics</summary><pre>' + darkness_lyrics + '</pre></details></section>'
    body=body.replace('<main class="reader">','<main class="reader" data-continuous-reader="into-the-darkness">',1).replace('</p><img','</p>'+player+'<img',1)
    body=body.replace('</main>','</main><script src="/assets/into-the-darkness-reader.js" defer></script>',1)
+  if slug=="black-cherry-incident":
+   player='<section class="series-theme episode-theme" aria-labelledby="episode-theme-title"><div class="theme-label"><p class="theme-eyebrow">Episode soundtrack</p><h2 id="episode-theme-title">The Black Cherry Incident</h2></div><audio controls preload="none" aria-label="The Black Cherry Incident soundtrack" src="/assets/black-cherry-incident.mp3"></audio><details class="theme-lyrics"><summary>View lyrics</summary><pre>' + cherry_lyrics + '</pre></details></section>'
+   body=body.replace('<main class="reader">','<main class="reader" data-continuous-reader="black-cherry-incident">',1).replace('</p><img','</p>'+player+'<img',1)
+   body=body.replace('</main>','</main><script src="/assets/black-cherry-incident-reader.js" defer></script>',1)
   if slug=="the-impossible-address":
    player='<section class="series-theme episode-theme" aria-labelledby="episode-theme-title"><div class="theme-label"><p class="theme-eyebrow">Episode soundtrack</p><h2 id="episode-theme-title">The Impossible Address</h2></div><audio controls preload="none" aria-label="The Impossible Address soundtrack" src="/assets/the-impossible-address.mp3"></audio><details class="theme-lyrics"><summary>View lyrics</summary><pre>' + impossible_lyrics + '</pre></details></section>'
    body=body.replace('<main class="reader">','<main class="reader" data-continuous-reader="the-impossible-address">',1).replace('</p><img','</p>'+player+'<img',1)
