@@ -109,3 +109,10 @@ header nav a[aria-current="page"]::after,header nav a[aria-current="location"]::
 .site-footer a:focus-visible{outline:2px solid #C7FF37;outline-offset:4px;border-radius:3px}
 @media(max-width:720px){.site-footer{grid-template-columns:1fr;justify-items:center;text-align:center;gap:1.35rem}.site-footer .footer-identity,.site-footer .footer-contact,.site-footer .studio-credit{grid-column:1;justify-self:center}.site-footer .studio-credit{justify-content:center}.site-footer .studio-credit span{max-width:18rem}}
 @media(max-width:700px){.site-footer{width:calc(100% - 1.5rem)}}
+
+/* Reader viewing mode: keep the player and navigation at their existing width. */
+.reader-view:not([hidden]){display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.reader-view button{font:inherit;font-weight:750;color:#f6f2fa;background:var(--gerald-card-bg);border:1px solid var(--gerald-card-line);border-radius:.5rem;padding:.65rem .85rem;cursor:pointer}
+.reader-view button[aria-pressed="true"]{color:#c7ff37;border-color:#c7ff37}
+.reader-view button:focus-visible{outline:2px solid #c7ff37;outline-offset:3px}
+.reader[data-fit="page"]>img{width:auto;height:auto;max-width:100%;max-height:85vh;max-height:85dvh;object-fit:contain}
